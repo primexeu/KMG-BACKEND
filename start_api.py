@@ -711,10 +711,20 @@ def get_uploaded_file(comparison_id, filename):
     return send_file(safe_path, as_attachment=True, download_name=filename)
 
 
+@app.route('/', methods=['GET'])
+def root():
+    """Simple root endpoint so Render's health checks and manual visits don't 404."""
+    return jsonify({
+        'service': 'Nobilia Order Comparison API',
+        'status_endpoint': '/api/status',
+        'compare_endpoint': '/api/compare',
+        'results_endpoint': '/api/results'
+    })
+
+
 if __name__ == '__main__':
     host = os.getenv('HOST', '0.0.0.0')
     port = int(os.getenv('PORT', '5000'))
     debug = os.getenv('FLASK_DEBUG', '0') in ('1', 'true', 'True')
     app.run(host=host, port=port, debug=debug)
-
 
