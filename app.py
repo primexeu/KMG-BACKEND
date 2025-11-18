@@ -28,7 +28,7 @@ load_dotenv()
 # API KEY (static, no UI)
 # ===========
 # Note: Hardcoding keys is not recommended for production. Use Streamlit secrets or environment variables.
-HARDCODED_OPENAI_API_KEY = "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"  # or use st.secrets / .env
+HARDCODED_OPENAI_API_KEY = ""  # leave empty so env/Streamlit secrets are used
 
 # ===========
 # Laravel API Configuration
